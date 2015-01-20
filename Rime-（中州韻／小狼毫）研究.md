@@ -1,6 +1,7 @@
 # bopomofo.schema.yaml 的拼寫運算規則
 從規則00到規則29依序運算，把漢語拼音轉換成注音。
-```YAML
+```perl
+# YAML
 # 規則00，
     - erase/^xx$/
 # 規則01，
@@ -76,3 +77,65 @@
   * 逆規則29，「56」->「Z2」
   * 逆規則11，「Z2」->「zhi2」／「zi2」。
   * 「zhi2」為「直」字的漢語拼音全拼。
+
+
+```javascript
+// javascript
+var 注音音節鍵值編碼 = "xm,4";
+// 逆規則29，
+var 注音字母表 = "1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/- 6347";
+var 拼音字母表 = "bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR12345";
+注音音節鍵值編碼.split("").map(function(碼元){
+  return 拼音字母表[注音字母表.indexOf(碼元)];
+}).join("")
+// 逆規則25，
+  .replace(/([iv])E/g, "$1e")
+// 逆規則24，
+  .replace(/E/g, "eh")
+// 逆規則23，
+  .replace(/R/g, "er")
+// 逆規則22，
+  .replace(/N/g, "en")
+// 逆規則21，
+  .replace(/M/g, "an")
+// 逆規則20，
+  .replace(/G/g, "eng")
+// 逆規則19，
+  .replace(/K/g, "ang")
+// 逆規則18，
+  .replace(/U/g, "ou")
+// 逆規則17，
+  .replace(/O/g, "ao")
+// 逆規則16，
+  .replace(/I/g, "ei")
+// 逆規則15，
+  .replace(/A/g, "ai")
+// 逆規則14，
+  .replace(/^[zcsr]/, "$1i")
+// 逆規則13，
+// ...
+// 逆規則12，
+// ...
+// 逆規則11，
+// ...
+// 逆規則10，
+  .replace(/([iuv])en/g, "$1n")
+// 逆規則09，
+  .replace(/^([jqx])v/, "$1u")
+// 逆規則08，
+  .replace(/v/g, "iu")
+// 逆規則07，
+// ...
+// 逆規則06，
+// ...
+// 逆規則05，
+  .replace(/ung/g, "ong")
+// 逆規則04，
+  .replace(/uei/g, "ui")
+// 逆規則03，
+  .replace(/iou/g, "iu")
+// 逆規則02，
+  .replace(/^er5$/, "r5")
+// 逆規則01，
+  .replace(/^mu(\d)$/, "m$1")
+```
