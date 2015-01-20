@@ -14,7 +14,7 @@
     - xform/ui/uei/
 # 規則05，
     - xform/ong/ung/
-# 規則06，
+# 規則06：易(yi4)、亞(ya3)
     - xform/^yi?/i/
 # 規則07，
     - xform/^wu?/u/
@@ -112,22 +112,22 @@ var 拼音字母表 = "bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR12345";
   .replace(/A/g, "ai")
 // 逆規則14，
   .replace(/^[zcsr]/, "$1i")
-// 逆規則13，
-// ...
-// 逆規則12，
-// ...
-// 逆規則11，
-// ...
+// 逆規則13，例子：師（"S1" ,"shi1"），沙（"Sa1", "sha1"）
+  .replace(/^S(\d)$/, "shi$1").replace(/^S/, "sh")
+// 逆規則12，例子：持（"C2" ,"chi2"），查（"Ca2", "cha2"）
+  .replace(/^C(\d)$/, "chi$1").replace(/^C/, "ch")
+// 逆規則11，例子：志（"Z1" ,"zhi1"），炸（"Za1", "zha1"）
+  .replace(/^Z(\d)$/, "zhi$1").replace(/^Z/, "zh")
 // 逆規則10，
   .replace(/([iuv])en/g, "$1n")
 // 逆規則09，
   .replace(/^([jqx])v/, "$1u")
 // 逆規則08，
   .replace(/v/g, "iu")
-// 逆規則07，
-// ...
-// 逆規則06，
-// ...
+// 逆規則07，例子：吳（"u2" ,"wu2"），挖（"ua1", "wa1"）
+  .replace(/^u(\d)$/, "wu$1").replace(/^u/, "w")
+// 逆規則06，例子：易（"i4" ,"yi4"），亞（"ia3", "ya3"）
+  .replace(/^i(\d)$/, "yi$1").replace(/^i/, "y")
 // 逆規則05，
   .replace(/ung/g, "ong")
 // 逆規則04，
