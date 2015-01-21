@@ -104,7 +104,7 @@
 * 「模」(ㄇㄨˊ)："aj6" -29> "mu2"
 
 ```javascript
-// 注音音節鍵碼 => 中介 => 漢語拼音音節編碼
+//　javascript： 注音音節鍵碼 => 中介 => 漢語拼音音節編碼
 var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   // 逆規則29，
   var 注音鍵碼表 = "1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/- 6347";
