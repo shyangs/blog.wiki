@@ -63,7 +63,10 @@
 # 規則29，把漢語拼音(bpmf...)轉寫成注音（1qaz... 是 ㄅㄆㄇㄈ... 在鍵盤上的實際鍵值）
     - 'xlit|bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR12345|1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/- 6347|'
 ```
-* 「呣」漢語拼音有三個音「m2」「m4」「mou2」，台灣只有「mou2」(「ㄇㄡˊ」一個音). 在0.9.30注音臺灣正體方案，要打「ㄇㄨˊ」
+
+# 注音／拼音有發音差異的字音
+* 「呣」漢語拼音有三個音「m2」「m4」「mou2」，台灣只有「mou2」(「ㄇㄡˊ」一個音). 在0.9.30注音臺灣正體方案，要打「ㄇㄨˊ」。
+* 「攣」漢語拼音只有一個音「luan2」，台灣有兩個音「luan2」(ㄌㄨㄢˊ)、「lvan2」(ㄌㄩㄢˊ)、「lian」(ㄌㄧㄢˋ)三個音。漢拼中「lvan」(ㄌㄩㄢ)為無效拼音（沒有這個音）。 在0.9.30注音臺灣正體方案，要打「ㄌㄨㄢ」替代「ㄌㄩㄢ」。
 
 # 從注音轉換為拼音
 規則00到規則29倒序「逆運算」（即：規則29到規則00依序「逆運算」），把注音轉換成漢語拼音。
@@ -101,7 +104,7 @@
 * 「模」(ㄇㄨˊ)："aj6" -29> "mu2"
 
 ```javascript
-// javascript： 注音音節鍵碼 => 中介 => 漢語拼音音節編碼
+// 注音音節鍵碼 => 中介 => 漢語拼音音節編碼
 var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   // 逆規則29，
   var 注音鍵碼表 = "1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/- 6347";
@@ -109,6 +112,8 @@ var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   return 注音音節鍵值編碼.split("").map(function(碼元){
     return 中介鍵碼表[注音鍵碼表.indexOf(碼元)];
   }).join("")
+  // 漢拼中「lvan」(ㄌㄩㄢ)為無效拼音（沒有這個音）。以「ㄌㄨㄢ」替代「ㄌㄩㄢ」。
+    .replace(/^lvM(\d)$/, "luM$1")
   // 逆規則25，
     .replace(/([iv])E/g, "$1e")
   // 逆規則24，
@@ -139,16 +144,16 @@ var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
     .replace(/^C(\d)$/, "chi$1").replace(/^C/, "ch")
   // 逆規則11，例子：志（"Z1" ,"zhi1"），炸（"Za1", "zha1"）
     .replace(/^Z(\d)$/, "zhi$1").replace(/^Z/, "zh")
-  // 逆規則09，
-    .replace(/^([jqx])v/, "$1u")
   // 逆規則08，
     .replace(/^v/, "iu")
   // 逆規則07，例子：吳（"u2" ,"wu2"），挖（"ua1", "wa1"），「翁」
     .replace(/^u(\d)$/, "wu$1").replace(/^u/, "w")
-  // 逆規則06，例子：易（"i4" ,"yi4"），亞（"ia3", "ya3"）
-    .replace(/^i(\d)$/, "yi$1").replace(/^i/, "y")
+  // 逆規則06，例子：因應，易（"i4" ,"yi4"），亞（"ia3", "ya3"）
+    .replace(/^ien/, "yin").replace(/^i(\d)$/, "yi$1").replace(/^i/, "y")
   // 逆規則10
     .replace(/([iuv])en/g, "$1n")
+  // 逆規則09，
+    .replace(/^([jqx])vng/, "$1iung").replace(/^([jqx])v/, "$1u")
   // 逆規則05，
     .replace(/ung/g, "ong")
   // 逆規則04，
