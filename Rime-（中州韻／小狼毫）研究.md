@@ -1,4 +1,4 @@
-本文是研究 注音轉拼音 而產生的心得。並且開了一個[將注音輸入法詞庫轉換為拼音輸入法詞庫](https://github.com/shyangs/bd2pd)。
+本文是研究 注音轉拼音 而產生的心得。並且開了一個[「注音詞庫轉換為拼音詞庫」的項目](https://github.com/shyangs/bd2pd)。
 # bopomofo.schema.yaml 的拼寫運算規則
 從規則00到規則29依序運算，把漢語拼音轉換成注音。
 ```perl
