@@ -104,10 +104,10 @@
 // javascript： 注音音節鍵碼 => 中介 => 漢語拼音音節編碼
 var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   // 逆規則29，
-  var 注音字母表 = "1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/- 6347";
-  var 中介字母表 = "bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR12345"; // 漢語拼音的擴充版(和注音一對一)
+  var 注音鍵碼表 = "1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/- 6347";
+  var 中介鍵碼表 = "bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR12345"; // 漢語拼音的擴充版(和注音一對一)
   return 注音音節鍵值編碼.split("").map(function(碼元){
-    return 中介字母表[注音字母表.indexOf(碼元)];
+    return 中介鍵碼表[注音鍵碼表.indexOf(碼元)];
   }).join("")
   // 逆規則25，
     .replace(/([iv])E/g, "$1e")
@@ -132,7 +132,7 @@ var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   // 逆規則15，
     .replace(/A/g, "ai")
   // 逆規則14，
-    .replace(/^[zcsr]/, "$1i")
+    .replace(/^([zcsr])(\d)$/, "$1i$2")
   // 逆規則13，例子：師（"S1" ,"shi1"），沙（"Sa1", "sha1"）
     .replace(/^S(\d)$/, "shi$1").replace(/^S/, "sh")
   // 逆規則12，例子：持（"C2" ,"chi2"），查（"Ca2", "cha2"）
@@ -142,7 +142,7 @@ var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   // 逆規則09，
     .replace(/^([jqx])v/, "$1u")
   // 逆規則08，
-    .replace(/^v/g, "iu")
+    .replace(/^v/, "iu")
   // 逆規則07，例子：吳（"u2" ,"wu2"），挖（"ua1", "wa1"），「翁」
     .replace(/^u(\d)$/, "wu$1").replace(/^u/, "w")
   // 逆規則06，例子：易（"i4" ,"yi4"），亞（"ia3", "ya3"）
@@ -154,7 +154,7 @@ var 注音鍵碼轉漢拚 = function(注音音節鍵值編碼){
   // 逆規則04，
     .replace(/uei/g, "ui")
   // 逆規則03，
-    .replace(/iou/g, "iu")
+    .replace(/iou/g, "iu");
   // 逆規則02，兒化音，微軟、雅虎、新酷音的注音輸入法皆沒有輕聲兒化音
   //.replace(/^er5$/, "r5")
 };
